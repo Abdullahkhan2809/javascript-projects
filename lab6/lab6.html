@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- fixed image of mine -->
+  <aside class="portrait-panel position-lg-fixed">
+    <img src="background.jpg" alt="potrait image" class="profile-image image-fluid">
+    <div class="portrait-overlay"></div>
+
+  </aside>
+
+  <main class="main-panel">
+
+    <!-- fixed nav bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top portfolio-nav shadow ">
+      <div class="container-fluid">
+        <img src="logo1.jpg" alt="logo" height="40" width="40" style="border-radius: 100px;">
+        <a href="#" class="navbar-brand fw-bold px-3">Abdullah<br>Khan</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNavbar"
+          aria-controls="portfolioNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="portfolioNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Portfolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- hero section -->
+    <section id="home" class="hero section-space">
+      <p class="accent-text">HELLO, I'M</p>
+      <h1>Abdullah Khan<br>Developer</h1>
+      <h2 class="accent-text fs-5 mt-4">
+        Computer Science Student & Developer
+      </h2>
+      <p class="description mt-4">
+        I build useful digital products, responsive websites,
+        and software that solves real problems.
+      </p>
+      <a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-3 mt-3">
+        CONTACT ME &nbsp; →
+      </a>
+    </section>
+
+    <!-- about section -->
+    <section id="about" class="section-space">
+      <p class="accent-text">GET TO KNOW ME</p>
+      <h2>About Me</h2>
+      <p class="description">
+        I'm a Computer Science student at NUST, Pakistan, passionate about software development, artificial
+        intelligence, and machine learning. I enjoy building practical applications, exploring data-driven solutions,
+        and turning ideas into useful digital products. My technical interests include Python, Flutter, web development,
+        and autonomous systems. My goal is to build innovative, scalable technologies that solve real-world problems and
+        create meaningful impact.
+      </p>
+    </section>
+
+    <!-- skills  -->
+    <section id="resume" class="section-space">
+      <p class="accent-text">MY EXPERIENCE</p>
+      <h2>Resume & Skills</h2>
+      <div class="row g-3 mt-3">
+        <div class="col-6 col-md-4">
+          <div class="skill-card">HTML & CSS</div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="skill-card">Bootstrap</div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="skill-card">JavaScript</div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="skill-card">Python</div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="skill-card">Flutter</div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="skill-card">Machine Learning</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-space">
+      <p class="accent-text">WHAT I'VE BUILT</p>
+      <h2>Selected Projects</h2>
+      <div class="row g-4 mt-2">
+        <div class="col-12 col-md-6">
+          <article class="project-card">
+            <h3>BiteBox</h3>
+            <p>Canteen and Restaurant Management app for Queue Management and Efficient Order delievernce with an ERP
+              admin panel</p>
+            <a href="#" class="accent-text">View project →</a>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article class="project-card">
+            <h3>Wifi Honeypot</h3>
+            <p>An anomaly detector for web spoofing and sniffing on a wifi evil twin</p>
+            <a href="#" class="accent-text">View project →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-space">
+      <p class="accent-text">LET'S CONNECT</p>
+      <h2>Contact Me</h2>
+      <p class="description mb-4">
+        Have a project in mind? Send me a message.
+      </p>
+
+      <form id="contactForm" class="contact-form">
+        <div class="mb-3">
+          <label for="name" class="form-label">Your name</label>
+          <input class="form-control" id="name" name="name" type="text" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input class="form-control" id="email" name="email" type="email" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="subject" class="form-label">Subject</label>
+          <input class="form-control" id="subject" name="subject" type="text" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button class="btn btn-accent rounded-pill px-4 py-3" type="submit">
+          SEND MESSAGE →
+        </button>
+        <p id="formStatus" class="mt-3" aria-live="polite"></p>
+      </form>
+
+      <footer class="py-4 text-center">
+        <p class="mb-0">© 2026 Your Name. All rights reserved.</p>
+      </footer>
+  </main>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

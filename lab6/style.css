@@ -1,0 +1,319 @@
+.portrait-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Example dark overlay */
+}
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* Prevents fixed navbar from overlapping section headers */
+}
+
+
+.max-w-700 {
+  max-width: 700px;
+}
+
+
+
+
+:root {
+  --bg: #34383d;
+  --nav-bg: #555b63;
+  --accent: #43e3d1;
+  --text: #f7f7f7;
+  --muted: #c3c7cb;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* Fixed left portrait */
+.portrait-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44%;
+  height: 100vh;
+  overflow: hidden;
+  background: #21bcae;
+  z-index: 0;
+}
+
+
+.portrait-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%) sepia(100%)
+          saturate(400%) hue-rotate(120deg)
+          brightness(0.9);
+}
+
+
+.portrait-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 221, 195, 0.2);
+  pointer-events: none;
+}
+
+
+/* Right side scrolls with the document */
+.main-panel {
+  position: relative;
+  z-index: 1;
+  width: 56%;
+  margin-left: 44%;
+  min-height: 100vh;
+  background: var(--bg);
+  border-left: 1px solid #444a50;
+}
+
+
+/* Floating navbar */
+.portfolio-nav {
+  position: fixed;
+  top: 16px;
+  left: 3%;
+  width: 94%;
+  min-height: 68px;
+  padding: 10px 8px;
+  border-radius: 50px;
+  background: var(--nav-bg);
+  z-index: 1000;
+}
+
+
+.portfolio-nav .nav-link {
+  color: white;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+
+.portfolio-nav .nav-link:hover,
+.portfolio-nav .nav-link:focus {
+  color: var(--accent);
+}
+
+
+.navbar-brand {
+  font-size: 15px;
+}
+
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 110px;
+}
+
+
+.section-space {
+  padding: 90px 9%;
+  border-bottom: 1px solid #484d53;
+  scroll-margin-top: 80px;
+}
+
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 750;
+  margin-bottom: 24px;
+}
+
+
+.accent-text {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+
+.description {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+
+.skill-card,
+.project-card {
+  padding: 24px;
+  border: 1px solid #51575e;
+  border-radius: 14px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+
+.skill-card:hover,
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+
+.project-card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+
+.project-card p,
+footer {
+  color: var(--muted);
+}
+
+
+.project-card a {
+  text-decoration: none;
+}
+
+
+.contact-form {
+  max-width: 600px;
+}
+
+
+.contact-form .form-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+.contact-form .form-control {
+  color: white;
+  background: #2d3136;
+  border: 1px solid #555b63;
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+
+.contact-form .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(67, 227, 209, 0.15);
+}
+
+
+.btn-accent {
+  color: #20282a;
+  background: var(--accent);
+  font-weight: 700;
+  border: 1px solid var(--accent);
+}
+
+
+.btn-accent:hover {
+  color: white;
+  background: transparent;
+}
+
+
+footer {
+  font-size: 12px;
+}
+
+
+/* Tablet and mobile */
+@media (max-width: 991.98px) {
+  .portrait-panel {
+    position: relative;
+    width: 100%;
+    height: 52vh;
+    min-height: 320px;
+    max-height: 560px;
+  }
+
+
+  .main-panel {
+    width: 100%;
+    margin-left: 0;
+  }
+
+
+  .portfolio-nav {
+    top: 12px;
+    left: 4%;
+    width: 92%;
+  }
+
+
+  .hero {
+    min-height: 75vh;
+  }
+
+
+  .section-space {
+    padding: 75px 7%;
+  }
+
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 4.5rem);
+  }
+}
+
+
+@media (max-width: 575.98px) {
+  .portrait-panel {
+    height: 42vh;
+    min-height: 270px;
+  }
+
+
+  .portfolio-nav {
+    padding: 10px 16px;
+    border-radius: 24px;
+  }
+
+
+  .section-space {
+    padding: 60px 6%;
+  }
+
+
+  .hero {
+    min-height: auto;
+    padding-top: 85px;
+    padding-bottom: 85px;
+  }
+}
