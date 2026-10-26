@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="calculator">
+
+        <header class="calculator-header">
+            <h1>Calculator</h1>
+
+            <div class="menu-container">
+                <button id="menuButton" class="menu-button"
+                        aria-label="Open menu"
+                        aria-expanded="false">⋮</button>
+
+                <nav id="submenu" class="submenu hidden">
+                    <button data-mode="basic">Basic Calculator</button>
+                    <button data-mode="scientific">Scientific Mode</button>
+                    <button data-mode="unit">Unit Conversion</button>
+                    <button data-mode="currency">Currency Conversion</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Basic Calculator -->
+        <section id="basicMode" class="mode">
+            <h2>Basic Calculator</h2>
+
+            <section id="screentoDisplay">
+                <input type="number" class="number1"
+                       placeholder="First number" step="any">
+
+                <input type="number" class="number2"
+                       placeholder="Second number" step="any">
+
+                <div id="display" class="display"
+                     aria-live="polite">Result appears here</div>
+            </section>
+
+            <section class="buttonstoPerformtasks">
+                <button class="add">+</button>
+                <button class="subtract">−</button>
+                <button class="multiply">×</button>
+                <button class="divide">÷</button>
+            </section>
+        </section>
+
+        <!-- Scientific Calculator -->
+        <section id="scientificMode" class="mode hidden">
+            <h2>Scientific Mode</h2>
+
+            <input type="number" id="scientificNumber"
+                   placeholder="Enter a number" step="any">
+
+            <div class="button-grid">
+                <button data-science="sqrt">√x</button>
+                <button data-science="square">x²</button>
+                <button data-science="sin">sin</button>
+                <button data-science="cos">cos</button>
+                <button data-science="tan">tan</button>
+                <button data-science="log">log₁₀</button>
+                <button data-science="ln">ln</button>
+                <button data-science="abs">|x|</button>
+            </div>
+
+            <input type="number" id="powerNumber"
+                   placeholder="Enter exponent" step="any">
+
+            <button id="powerButton" class="action-button">
+                Calculate xʸ
+            </button>
+
+            <div id="scientificDisplay" class="display"
+                 aria-live="polite">Result appears here</div>
+
+            <p class="hint">Trigonometric functions use degrees.</p>
+        </section>
+
+        <!-- Unit Converter -->
+        <section id="unitMode" class="mode hidden">
+            <h2>Unit Conversion</h2>
+
+            <label for="unitType">Measurement</label>
+            <select id="unitType">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+            </select>
+
+            <input type="number" id="unitValue"
+                   placeholder="Enter value" step="any">
+
+            <label for="unitFrom">From</label>
+            <select id="unitFrom"></select>
+
+            <label for="unitTo">To</label>
+            <select id="unitTo"></select>
+
+            <button id="convertUnit" class="action-button">
+                Convert
+            </button>
+
+            <div id="unitDisplay" class="display"
+                 aria-live="polite">Converted result appears here</div>
+        </section>
+
+        <!-- Currency Converter -->
+        <section id="currencyMode" class="mode hidden">
+            <h2>Currency Conversion</h2>
+
+            <input type="number" id="currencyValue"
+                   placeholder="Enter amount" min="0" step="any">
+
+            <label for="currencyFrom">From</label>
+            <select id="currencyFrom">
+                <option value="USD">US Dollar (USD)</option>
+                <option value="PKR">Pakistani Rupee (PKR)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">British Pound (GBP)</option>
+                <option value="INR">Indian Rupee (INR)</option>
+                <option value="AED">UAE Dirham (AED)</option>
+            </select>
+
+            <label for="currencyTo">To</label>
+            <select id="currencyTo">
+                <option value="PKR">Pakistani Rupee (PKR)</option>
+                <option value="USD">US Dollar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">British Pound (GBP)</option>
+                <option value="INR">Indian Rupee (INR)</option>
+                <option value="AED">UAE Dirham (AED)</option>
+            </select>
+
+            <button id="convertCurrency" class="action-button">
+                Convert Currency
+            </button>
+
+            <div id="currencyDisplay" class="display"
+                 aria-live="polite">Converted amount appears here</div>
+
+            <p class="hint">
+                Uses example exchange rates, not live market rates.
+            </p>
+        </section>
+
+    </section>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: grey;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    position: relative;
+    padding: 20px;
+    background-color: darkgray;
+    border-radius: 24px;
+    border: 1px solid black;
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    text-align: center;
+}
+
+.calculator-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.calculator-header h1 {
+    margin: 10px 0 20px;
+}
+
+.menu-container {
+    position: relative;
+}
+
+.menu-button {
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    padding: 4px 12px;
+}
+
+.submenu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 200px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px #0003;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.submenu button {
+    display: block;
+    width: 100%;
+    border: none;
+    background: white;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.submenu button:hover {
+    background-color: lightgray;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.mode h2 {
+    font-size: 20px;
+    margin: 10px 0 18px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    background-color: white;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.display {
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 12px;
+    min-height: 50px;
+    width: 100%;
+    margin: 10px 0;
+    padding: 15px 8px;
+    overflow-wrap: anywhere;
+    font-weight: bold;
+}
+
+.buttonstoPerformtasks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.buttonstoPerformtasks button,
+.button-grid button,
+.action-button {
+    background-color: azure;
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.buttonstoPerformtasks button:hover,
+.button-grid button:hover,
+.action-button:hover {
+    background-color: lightblue;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.action-button {
+    width: 100%;
+    margin: 5px 0;
+}
+
+.hint {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 0;
+}
+
+@media (max-width: 420px) {
+    .calculator {
+        padding: 14px;
+    }
+
+    .buttonstoPerformtasks button,
+    .button-grid button {
+        padding: 9px 4px;
+    }
+}
