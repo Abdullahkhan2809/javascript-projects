@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="recipemanagement.js" defer></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <h1>
+            Recipe Management System Abdullah Khan
+        </h1>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#Add-recipe">Add recipe</a></li>
+            <li><a href="#Recipe">Recipe</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="home" class="mainsections">
+            <div class="content">
+                <h2>Store and Share Recipes</h2>
+                <p>Organize, categorize, and showcase delicious recipes effortlessly...!</p>
+            </div>
+        </section>
+
+        <section id="recipe-search-section">
+            <h2>My Recipes</h2>
+            
+            <input type="search" id="search-input" placeholder="Search recipes...">
+        </section>
+        <section id="Recipe" aria-live="polite">
+
+        </section>
+
+        <section id="Add-recipe" class="mainsections">
+            <form id="recipe-form">
+                <h2>+ Add a new Recipe</h2>
+                <input type="text" id="recipe-name" placeholder="Recipe Name" required>
+                <select id="recipeCategory">
+                    <option value="Dessert">Dessert</option>
+                    <option value="Main-course">Main course</option>
+                    <option value="Snack">Snack</option>
+                </select>
+                <input type="text" id="recipeTime" placeholder="Cooking Time (e.g., 30 mins)" required>
+                <textarea id="recipeDetails" placeholder="Enter recipe details..." required></textarea>
+                <label for="recipe-image">Upload recipe Image</label>
+                <input type="file" id="recipe-image" name="image" accept="image/*">
+                <img alt="Selected recipe preview" id="Image-preview" hidden>
+                <button type="button" class="submit-button">Add Recipe</button>
+                <button class="Cancel-button">Cancel edit</button>
+            </form>
+        </section>
+
+        
+        
+        <dialog id="recipe-dialog">
+            <button type="button" id="close-dialog-btn">
+                Close
+            </button>
+
+            <div id="recipe-details"></div>
+        </dialog>
+    </main>
+
+</body>
+
+</html>
