@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>The Daily — News &amp; Stories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="api_fetch.js" defer> </script>
+</head>
+<body>
+    <div class="site" id="top">
+        <header>
+            <div class="masthead">
+                <div class="socials" aria-label="Social links"><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Social">✦</a></div>
+                <h1 class="logo">The Daily.</h1>
+                <a class="search" href="#latest">SEARCH <span class="search-icon" aria-hidden="true"></span></a>
+            </div>
+            <nav aria-label="Main navigation">
+                <a href="#top">Home</a><a href="#latest">World</a><a href="#latest">Technology</a><a href="#latest">Business</a><a href="#latest">Science</a><a href="#latest">Culture</a><a href="#latest">Contact</a>
+            </nav>
+        </header>
+        <main>
+            <section aria-labelledby="top-stories-title">
+                <div class="section-heading"><h2 id="top-stories-title">Today's top stories</h2><p>Latest headlines from around the world</p></div>
+                <div class="featured" id="featured-stories"></div>
+            </section>
+            <section class="latest" id="latest" aria-labelledby="latest-title">
+                <div class="section-heading"><h2 id="latest-title">Latest headlines</h2><p>Fresh updates and perspectives</p></div>
+                <div class="news-grid" id="latest-stories"></div>
+            </section>
+        </main>
+        <footer>© 2025 The Daily. Headlines and stories, all in one place.</footer>
+    </div>
+</body>
+</html>
