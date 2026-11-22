@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        .stylelist {
+            color: blue;
+            display: block;
+            font-weight: bold;
+        }
+    </style>
+<body>
+    <p id="status">Registration is closed.</p>
+    <button id="openBtn">Open Registration</button>
+    <ul id="sessionList"></ul>
+
+    <!-- adding search -->
+     <input type="text" id="searchinput">
+    <p id="searchliststream"></p>
+
+</body>
+    <script>
+        //part A
+        const paragraph=document.getElementById("status");
+        const button=document.getElementById("openBtn");
+        const list=document.getElementById("sessionList");
+
+        button.addEventListener("click",()=>{
+            paragraph.textContent="Registration is open.";
+            //part B
+            const newlist = document.createElement("li");
+            newlist.textContent="javascript events";
+            list.append(newlist)
+        });
+
+
+        //question 4 part 1
+        list.addEventListener("click",(event)=>{
+               if (event.target.tagName==='LI') {
+                    event.target.classList.toggle('stylelist')              
+               } 
+        });
+
+
+        // question 4 part 2
+        const searchinput=document.getElementById("searchinput");
+        const searchlist=document.getElementById("searchliststream");
+
+
+        const state={text:""}
+
+        searchinput.addEventListener("input",(event)=>{
+            state.text=event.target.value;
+
+            searchlist.textContent=state.text;
+        });
+
+    </script>
+</html>
