@@ -53,10 +53,12 @@
 
         const state={text:""}
 
+        function render(){
+            searchlist.textContent=state.text;
+        }
         searchinput.addEventListener("input",(event)=>{
             state.text=event.target.value;
-
-            searchlist.textContent=state.text;
+            render();
         });
 
     </script>
