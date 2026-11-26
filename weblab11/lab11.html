@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart User Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .section {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f5f9;
+            border-radius: 6px;
+        }
+
+        #status {
+            text-align: center;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Smart User Profile</h1>
+
+        <button id="loadBtn"
+                onclick="loadUserProfile()">
+            Load User Profile
+        </button>
+
+        <p id="status">Click the button to load data.</p>
+
+        <div class="section">
+            <h3>User Name</h3>
+            <p id="userName">--</p>
+        </div>
+
+        <div class="section">
+            <h3>Email</h3>
+            <p id="userEmail">--</p>
+        </div>
+
+        <div class="section">
+            <h3>Personalized Bio</h3>
+            <p id="userBio">--</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        const USER_API_URL = "https://randomuser.me/api/";
+
+        // Mock API 2
+        function generateCustomBio(firstName) {
+
+            return new Promise(resolve => {
+
+                setTimeout(() => {
+
+                    const bio = `Welcome, ${firstName}!
+                    We've created your personalized profile.
+                    Our system indicates you are a highly
+                    engaged user, eager to explore new
+                    technologies.`;
+
+                    resolve(bio);
+
+                }, 1500);
+
+            });
+        }
+
+
+        // Main Async Function
+        async function loadUserProfile() {
+
+            const userName = document.getElementById("userName");
+            const userEmail = document.getElementById("userEmail");
+            const userBio = document.getElementById("userBio");
+            const status = document.getElementById("status");
+            const button = document.getElementById("loadBtn");
+
+            // Loading state
+            status.textContent = "Loading user data...";
+            button.disabled = true;
+
+            userName.textContent = "--";
+            userEmail.textContent = "--";
+            userBio.textContent = "--";
+
+            try {
+
+                // TASK 1: Fetch API data
+                const response = await fetch(USER_API_URL);
+
+                if (!response.ok) {
+                    throw new Error("API request failed");
+                }
+
+                const data = await response.json();
+
+                // Extract user information
+                const user = data.results && data.results[0];
+
+                if (!user || !user.name ||
+                    typeof user.name.first !== "string" ||
+                    typeof user.name.last !== "string" ||
+                    typeof user.email !== "string") {
+                    throw new Error("User data was not returned by the API");
+                }
+
+                const firstName = user.name.first;
+                const lastName = user.name.last;
+                const email = user.email;
+
+                // Display primary data
+                userName.textContent =
+                    firstName + " " + lastName;
+
+                userEmail.textContent = email;
+
+                // TASK 2: Dependent Await
+                status.textContent =
+                    "Generating personalized bio...";
+
+                const bioResult =
+                    await generateCustomBio(firstName);
+
+                // Display bio
+                userBio.textContent = bioResult;
+
+                status.textContent =
+                    "Profile loaded successfully!";
+
+            }
+
+            catch (error) {
+
+                // TASK 3: Error Handling
+                console.error("Operation failed:", error);
+
+                userName.textContent =
+                    "-- Data Load Failed ---";
+
+                userEmail.textContent =
+                    "-- Data Load Failed ---";
+
+                userBio.textContent =
+                    "-- Data Load Failed ---";
+
+                status.textContent = "Something went wrong!";
+
+            }
+
+            finally {
+                button.disabled = false;
+            }
+        }
+
+    </script>
+
+</body>
+</html>
