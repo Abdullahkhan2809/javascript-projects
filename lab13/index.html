@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lab 13</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-xl p-8">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">
+                New User Application
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Complete all three steps to submit your application.
+            </p>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="flex justify-between items-center mb-10">
+
+            <div id="indicator1"
+                class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+                1
+            </div>
+
+            <div class="flex-1 h-1 bg-gray-200 mx-2"></div>
+
+            <div id="indicator2"
+                class="w-10 h-10 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold">
+                2
+            </div>
+
+            <div class="flex-1 h-1 bg-gray-200 mx-2"></div>
+
+            <div id="indicator3"
+                class="w-10 h-10 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold">
+                3
+            </div>
+
+        </div>
+
+
+        <!-- STEP 1: Personal Information -->
+        <div id="step1">
+
+            <h2 class="text-xl font-semibold mb-5 text-gray-700">
+                Step 1: Personal Information
+            </h2>
+
+            <div class="mb-4">
+
+                <label class="block text-gray-700 mb-2">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+
+                <p id="nameError" class="text-red-500 text-sm mt-1"></p>
+
+            </div>
+
+
+            <div class="mb-6">
+
+                <label class="block text-gray-700 mb-2">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+
+                <p id="emailError" class="text-red-500 text-sm mt-1"></p>
+
+            </div>
+
+
+            <button
+                onclick="nextStep()"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold">
+                Next →
+            </button>
+
+        </div>
+
+
+        <!-- STEP 2: Account Details -->
+        <div id="step2" class="hidden">
+
+            <h2 class="text-xl font-semibold mb-5 text-gray-700">
+                Step 2: Account Details
+            </h2>
+
+
+            <div class="mb-4">
+
+                <label class="block text-gray-700 mb-2">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Minimum 5 characters"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+
+                <p id="usernameError" class="text-red-500 text-sm mt-1"></p>
+
+            </div>
+
+
+            <div class="mb-6">
+
+                <label class="block text-gray-700 mb-2">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Minimum 8 characters"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+
+                <p id="passwordError" class="text-red-500 text-sm mt-1"></p>
+
+            </div>
+
+
+            <div class="flex gap-3">
+
+                <button
+                    onclick="previousStep()"
+                    class="w-1/2 bg-gray-300 hover:bg-gray-400 text-gray-800 py-3 rounded-lg font-semibold">
+                    ← Previous
+                </button>
+
+                <button
+                    onclick="nextStep()"
+                    class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 3: Review and Submit -->
+        <div id="step3" class="hidden">
+
+            <h2 class="text-xl font-semibold mb-5 text-gray-700">
+                Step 3: Review & Submit
+            </h2>
+
+            <p class="text-gray-500 mb-5">
+                Please review your information before submission.
+            </p>
+
+
+            <div class="bg-gray-50 border rounded-lg p-5 space-y-4">
+
+                <div>
+                    <p class="text-gray-500 text-sm">Full Name</p>
+                    <p id="reviewName" class="font-semibold text-gray-800"></p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500 text-sm">Email</p>
+                    <p id="reviewEmail" class="font-semibold text-gray-800"></p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500 text-sm">Username</p>
+                    <p id="reviewUsername" class="font-semibold text-gray-800"></p>
+                </div>
+
+            </div>
+
+
+            <p id="submissionStatus" class="text-center mt-4 text-sm font-semibold"></p>
+
+
+            <div class="flex gap-3 mt-6">
+
+                <button
+                    id="previousButton"
+                    onclick="previousStep()"
+                    class="w-1/2 bg-gray-300 hover:bg-gray-400 text-gray-800 py-3 rounded-lg font-semibold">
+                    ← Previous
+                </button>
+
+                <button
+                    id="submitButton"
+                    onclick="handleSubmission()"
+                    class="w-1/2 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold">
+                    Submit Application
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Success Message -->
+        <div id="successMessage" class="hidden text-center py-8">
+
+            <div class="text-green-600 text-5xl mb-4">
+                ✓
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-800">
+                Application Submitted!
+            </h2>
+
+            <p class="text-gray-500 mt-3">
+                Your application has been successfully submitted.
+            </p>
+
+            <p class="mt-4 text-indigo-600 font-semibold">
+                Application ID:
+                <span id="applicationId"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Global State
+
+        let currentStep = 1;
+
+        let formData = {
+            name: '',
+            email: '',
+            username: '',
+            password: ''
+        };
+
+
+        // TASK 1: Show Appropriate Step
+
+        function showStep(stepIndex) {
+
+            currentStep = stepIndex;
+
+            // Hide all steps
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+
+            // Show current step
+            document.getElementById('step' + stepIndex)
+                .classList.remove('hidden');
+
+            // Update progress indicators
+            for (let i = 1; i <= 3; i++) {
+
+                const indicator =
+                    document.getElementById('indicator' + i);
+
+                if (i <= stepIndex) {
+
+                    indicator.className =
+                        'w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold';
+
+                } else {
+
+                    indicator.className =
+                        'w-10 h-10 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold';
+
+                }
+            }
+        }
+
+
+        // TASK 2: Validation
+
+        function validateStep(stepIndex) {
+
+            let isValid = true;
+
+            // Step 1 Validation
+            if (stepIndex === 1) {
+
+                const name =
+                    document.getElementById('name').value.trim();
+
+                const email =
+                    document.getElementById('email').value.trim();
+
+                document.getElementById('nameError').textContent = '';
+                document.getElementById('emailError').textContent = '';
+
+                if (name === '') {
+
+                    document.getElementById('nameError')
+                        .textContent = 'Name cannot be empty.';
+
+                    isValid = false;
+                }
+
+                if (!email.includes('@') || !email.includes('.')) {
+
+                    document.getElementById('emailError')
+                        .textContent = 'Please enter a valid email address.';
+
+                    isValid = false;
+                }
+
+            }
+
+
+            // Step 2 Validation
+            if (stepIndex === 2) {
+
+                const username =
+                    document.getElementById('username').value.trim();
+
+                const password =
+                    document.getElementById('password').value;
+
+                document.getElementById('usernameError').textContent = '';
+                document.getElementById('passwordError').textContent = '';
+
+                if (username.length < 5) {
+
+                    document.getElementById('usernameError')
+                        .textContent = 'Username must be at least 5 characters.';
+
+                    isValid = false;
+                }
+
+                if (password.length < 8) {
+
+                    document.getElementById('passwordError')
+                        .textContent = 'Password must be at least 8 characters.';
+
+                    isValid = false;
+                }
+
+            }
+
+            return isValid;
+        }
+
+
+        // TASK 3: Collect Form Data
+
+        function collectFormData() {
+
+            formData.name =
+                document.getElementById('name').value.trim();
+
+            formData.email =
+                document.getElementById('email').value.trim();
+
+            formData.username =
+                document.getElementById('username').value.trim();
+
+            formData.password =
+                document.getElementById('password').value;
+
+        }
+
+
+        // Update Review Section
+
+        function updateReview() {
+
+            document.getElementById('reviewName').textContent =
+                formData.name;
+
+            document.getElementById('reviewEmail').textContent =
+                formData.email;
+
+            document.getElementById('reviewUsername').textContent =
+                formData.username;
+
+        }
+
+
+        // Next Button
+
+        function nextStep() {
+
+            if (!validateStep(currentStep)) {
+                return;
+            }
+
+            if (currentStep === 2) {
+
+                collectFormData();
+
+                updateReview();
+
+            }
+
+            if (currentStep < 3) {
+
+                showStep(currentStep + 1);
+
+            }
+        }
+
+
+        // Previous Button
+
+        function previousStep() {
+
+            if (currentStep > 1) {
+
+                showStep(currentStep - 1);
+
+            }
+        }
+
+
+        // TASK 4: Mock Asynchronous Submission
+
+        function submitApplication(data) {
+
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    console.log("Application Submitted:", data);
+
+                    resolve({
+                        success: true,
+                        id: Math.random().toString(36).substring(2, 9)
+                    });
+
+                }, 2000);
+
+            });
+        }
+
+
+        // Handle Final Submission
+
+        async function handleSubmission() {
+
+            const submitButton =
+                document.getElementById('submitButton');
+
+            const previousButton =
+                document.getElementById('previousButton');
+
+            const status =
+                document.getElementById('submissionStatus');
+
+            try {
+
+                // Prevent duplicate submission
+                submitButton.disabled = true;
+                previousButton.disabled = true;
+
+                status.textContent = 'Submitting application...';
+                status.className = 'text-center mt-4 text-indigo-600 font-semibold';
+
+                // Wait for mock API
+                const result = await submitApplication(formData);
+
+                if (!result.success) {
+                    throw new Error('Submission failed.');
+                }
+
+                // Display success
+                document.getElementById('applicationId')
+                    .textContent = result.id;
+
+                document.getElementById('step3')
+                    .classList.add('hidden');
+
+                document.querySelector('.flex.justify-between.items-center')
+                    .classList.add('hidden');
+
+                document.getElementById('successMessage')
+                    .classList.remove('hidden');
+
+                console.log('Submission successful!');
+
+            }
+
+            catch (error) {
+
+                console.error('Submission Error:', error);
+
+                status.textContent =
+                    'Submission failed. Please try again.';
+
+                status.className =
+                    'text-center mt-4 text-red-600 font-semibold';
+
+                submitButton.disabled = false;
+                previousButton.disabled = false;
+
+            }
+        }
+
+
+        // Initial Page Load
+
+        showStep(1);
+
+    </script>
+
+</body>
+</html>
