@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab12</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-6 py-10">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-800">
+                Monthly Revenue Tracker
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Financial Dashboard - 2026
+            </p>
+        </header>
+
+        <!-- Dashboard Card -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+
+            <h2 class="text-xl font-semibold text-gray-700 mb-6">
+                Monthly Revenue Overview
+            </h2>
+
+            <!-- Loading Indicator -->
+            <p id="loading" class="text-center text-indigo-600 mb-4">
+                Loading revenue data...
+            </p>
+
+            <!-- Error Message -->
+            <p id="error" class="text-center text-red-600 font-semibold mb-4">
+            </p>
+
+            <!-- Chart Canvas -->
+            <div class="relative w-full" style="height: 400px;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 text-gray-500 text-sm">
+            Web Engineering Lab 12
+        </footer>
+
+    </div>
+
+</body>
+<script>
+
+    // Task 2: Data Processing and Transformation
+
+
+    function processData(rawData) {
+
+        const labels = [];
+        const dataPoints = [];
+        const startMonth = '2023-01';
+        const endMonth = '2026-11';
+
+        for (const [date, values] of Object.entries(rawData)) {
+
+            const month = date.slice(0, 7);
+            if (month < startMonth || month > endMonth) {
+                continue;
+            }
+
+            labels.push(date);
+
+            // Extract monthly closing stock price
+            dataPoints.push(Number(values["4. close"]));
+        }
+
+        // Reverse to display oldest month first
+        labels.reverse();
+        dataPoints.reverse();
+
+        return {
+            labels: labels,
+            dataPoints: dataPoints
+        };
+    }
+
+
+
+    // Task 3: Chart Rendering
+
+    function renderChart(processedData) {
+
+        const ctx = document
+            .getElementById('revenueChart')
+            .getContext('2d');
+
+        new Chart(ctx, {
+
+            type: 'line',
+
+            data: {
+                labels: processedData.labels,
+
+                datasets: [{
+                    label: 'Monthly Revenue (PKR)',
+
+                    data: processedData.dataPoints,
+
+                    borderColor: '#4F46E5',
+
+                    backgroundColor: 'rgba(79, 70, 229, 0.15)',
+
+                    borderWidth: 3,
+
+                    fill: true,
+
+                    tension: 0.4,
+
+                    pointRadius: 5,
+
+                    pointBackgroundColor: '#4F46E5'
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+
+                    title: {
+                        display: true,
+                        text: 'Monthly Revenue Analysis'
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        title: {
+                            display: true,
+                            text: 'Revenue (PKR)'
+                        }
+                    },
+
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Months'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
+    // Task 1 & 4: Fetch Data, Loading and Error Handling
+
+
+async function fetchAndVisualizeData() {
+
+    const loading = document.getElementById('loading');
+    const error = document.getElementById('error');
+
+    try {
+
+        loading.style.display = 'block';
+        error.textContent = '';
+
+        const API_URL =
+        'https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY&symbol=IBM&apikey=RHM73VW1U1MPAEJB';
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error('API request failed');
+        }
+
+        const data = await response.json();
+
+        console.log("Raw API Data:", data);
+
+        if (data["Error Message"] || data["Note"] || data["Information"]) {
+            throw new Error(
+                data["Error Message"] ||
+                data["Note"] ||
+                data["Information"]
+            );
+        }
+
+        const rawData = data["Monthly Time Series"];
+
+        if (!rawData) {
+            throw new Error("Monthly stock data not found");
+        }
+
+        const processedData = processData(rawData);
+
+        renderChart(processedData);
+
+        loading.style.display = 'none';
+
+    } catch (err) {
+
+        loading.style.display = 'none';
+        error.textContent = err.message;
+
+        console.error(err);
+    }
+}
+
+
+
+    // Execute function when page loads
+    fetchAndVisualizeData();
+
+</script>
+
+</html>
